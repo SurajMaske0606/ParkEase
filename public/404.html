@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting to ParkEase...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var repoBase = '/ParkEase';
+        var path = l.pathname.indexOf(repoBase) === 0
+          ? l.pathname.slice(repoBase.length)
+          : l.pathname;
+        if (!path || path === '/') {
+          l.replace(l.origin + repoBase + '/');
+          return;
+        }
+        l.replace(
+          l.origin +
+            repoBase +
+            '/#' +
+            (path.charAt(0) === '/' ? path : '/' + path) +
+            l.search +
+            l.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
